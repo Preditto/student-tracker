@@ -89,7 +89,7 @@ export default async function WebDevelopmentDepartmentPage() {
                 Academic Lead
               </span>
               <p className="mt-1 text-xs font-bold text-slate-900">
-                Prof. Elena Vance
+                Prof. Rajeshwari Nair
               </p>
             </div>
 

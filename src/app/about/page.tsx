@@ -1,34 +1,74 @@
 import Link from "next/link";
 
+const highlights = [
+  {
+    title: "Neon Serverless PostgreSQL",
+    description:
+      "Relational schema with foreign-key integrity, indexed search, and parameterized queries executed server-side.",
+  },
+  {
+    title: "Next.js App Router & Server Actions",
+    description:
+      "Direct server-rendered pages and validated mutations with automatic cache revalidation.",
+  },
+  {
+    title: "End-to-End Type Safety & Zod",
+    description:
+      "Strict TypeScript models paired with runtime Zod input validation and user-friendly error handling.",
+  },
+];
+
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-      <div className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+      <div className="mb-8">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-50/80 px-3 py-1 text-[11px] font-semibold tracking-wide text-indigo-700 uppercase">
+          Platform Overview
+        </span>
+        <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
           About Campus Directory
         </h1>
-        <p className="mt-1 text-sm text-slate-600">
-          Academic portal providing verified directory information for students and faculties.
+        <p className="mt-2 max-w-2xl text-sm text-slate-600">
+          An institutional academic records platform for managing student
+          profiles, departmental faculties, and real-time directory queries.
         </p>
       </div>
 
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 space-y-4 text-sm text-slate-600 leading-relaxed">
-        <p>
-          The Campus Directory is an institutional web platform designed for exploring active student cohorts, department faculties, and curriculum specializations.
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {highlights.map((item) => (
+          <div
+            key={item.title}
+            className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs"
+          >
+            <h2 className="text-sm font-bold text-slate-900">{item.title}</h2>
+            <p className="mt-2 text-xs leading-relaxed text-slate-600">
+              {item.description}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
+        <h2 className="text-base font-bold text-slate-900">
+          Built for Clarity & Reliability
+        </h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Campus Directory supports full student lifecycle management—creating
+          records, updating academic standing, searching by name, ID, or email,
+          and combining department and semester filters—all backed directly by
+          Neon PostgreSQL.
         </p>
-        <p>
-          Built with Next.js App Router, TypeScript, and modern component architecture, the directory provides instant search, departmental filtering, and detailed student profiles.
-        </p>
-        <div className="pt-4 border-t border-slate-100 flex items-center gap-4">
+
+        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
           <Link
             href="/"
-            className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700 transition"
+            className="rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm shadow-indigo-600/20 transition hover:from-indigo-700 hover:to-blue-700"
           >
-            Browse Students
+            Open Student Directory
           </Link>
           <Link
             href="/departments"
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
+            className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
           >
             Explore Departments
           </Link>

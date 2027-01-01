@@ -1,14 +1,39 @@
-import { Student } from "@/types/student";
+import { config } from "dotenv";
+config({ path: ".env.local" });
+config({ path: ".env" });
 
-export const students: Student[] = [
+import { neon } from "@neondatabase/serverless";
+
+const seedDepartments = [
   {
-    id: "stu-1042",
-    name: "Aarav Mehta",
-    rollNumber: "STU-1042",
-    department: "Computer Science",
-    studyYear: "3rd Year",
+    departmentName: "Computer Science",
+    departmentCode: "CS",
+    description:
+      "Software engineering, artificial intelligence, algorithms, and systems infrastructure.",
+  },
+  {
+    departmentName: "Design",
+    departmentCode: "DS",
+    description:
+      "User experience research, visual communication, interaction design, and product prototyping.",
+  },
+  {
+    departmentName: "Business",
+    departmentCode: "BU",
+    description:
+      "Strategic management, financial technology, international entrepreneurship, and analytics.",
+  },
+];
+
+const seedStudents = [
+  {
+    studentId: "STU-1042",
+    fullName: "Aarav Mehta",
     email: "aarav.mehta@campus.edu",
-    enrollmentTerm: "Fall 2022",
+    phone: "+1-555-0142",
+    departmentCode: "CS",
+    semester: 5,
+    admissionYear: 2022,
     status: "Active Student",
     specialization: "Web Development",
     bio: "Aarav is an undergraduate researcher focusing on distributed systems and cloud architecture. When not coding in Rust or Go, he mentors first-year engineering students in algorithm fundamentals.",
@@ -19,13 +44,13 @@ export const students: Student[] = [
     ],
   },
   {
-    id: "stu-1089",
-    name: "Elena Rostova",
-    rollNumber: "STU-1089",
-    department: "Design",
-    studyYear: "2nd Year",
+    studentId: "STU-1089",
+    fullName: "Elena Rostova",
     email: "elena.rostova@campus.edu",
-    enrollmentTerm: "Fall 2023",
+    phone: "+1-555-0189",
+    departmentCode: "DS",
+    semester: 3,
+    admissionYear: 2023,
     status: "Active Student",
     specialization: "User Experience Design",
     bio: "Elena specializes in design systems, accessibility patterns, and human-computer interaction. She leads the student UX chapter and conducts usability workshops.",
@@ -36,13 +61,13 @@ export const students: Student[] = [
     ],
   },
   {
-    id: "stu-1120",
-    name: "Marcus Chen",
-    rollNumber: "STU-1120",
-    department: "Business",
-    studyYear: "4th Year",
+    studentId: "STU-1120",
+    fullName: "Marcus Chen",
     email: "marcus.chen@campus.edu",
-    enrollmentTerm: "Fall 2021",
+    phone: "+1-555-0120",
+    departmentCode: "BU",
+    semester: 7,
+    admissionYear: 2021,
     status: "Graduating Senior",
     specialization: "Technology Venture",
     bio: "Marcus is passionate about product strategy, financial technology, and tech startups. He has interned in venture analysis and directs the student entrepreneurship fund.",
@@ -53,13 +78,13 @@ export const students: Student[] = [
     ],
   },
   {
-    id: "stu-1155",
-    name: "Priya Sharma",
-    rollNumber: "STU-1155",
-    department: "Computer Science",
-    studyYear: "1st Year",
+    studentId: "STU-1155",
+    fullName: "Priya Sharma",
     email: "priya.sharma@campus.edu",
-    enrollmentTerm: "Fall 2024",
+    phone: "+1-555-0155",
+    departmentCode: "CS",
+    semester: 1,
+    admissionYear: 2024,
     status: "Active Student",
     specialization: "Web Development",
     bio: "Priya is an enthusiastic first-year programmer fascinated by artificial intelligence, competitive programming, and robotics algorithms.",
@@ -70,13 +95,13 @@ export const students: Student[] = [
     ],
   },
   {
-    id: "stu-1201",
-    name: "Lucas Dubois",
-    rollNumber: "STU-1201",
-    department: "Design",
-    studyYear: "3rd Year",
+    studentId: "STU-1201",
+    fullName: "Lucas Dubois",
     email: "lucas.dubois@campus.edu",
-    enrollmentTerm: "Fall 2022",
+    phone: "+1-555-0201",
+    departmentCode: "DS",
+    semester: 5,
+    admissionYear: 2022,
     status: "Active Student",
     specialization: "Motion & Media",
     bio: "Lucas focuses on interactive 3D media, kinetic typography, and motion design. He frequently collaborates with engineering students on interactive campus experiences.",
@@ -87,13 +112,13 @@ export const students: Student[] = [
     ],
   },
   {
-    id: "stu-1244",
-    name: "Maya Lin",
-    rollNumber: "STU-1244",
-    department: "Business",
-    studyYear: "2nd Year",
+    studentId: "STU-1244",
+    fullName: "Maya Lin",
     email: "maya.lin@campus.edu",
-    enrollmentTerm: "Fall 2023",
+    phone: "+1-555-0244",
+    departmentCode: "BU",
+    semester: 3,
+    admissionYear: 2023,
     status: "Active Student",
     specialization: "Supply Chain",
     bio: "Maya studies international commerce and supply chain analytics. She is an active member of the university debate council and organizes global trade seminars.",
@@ -104,13 +129,13 @@ export const students: Student[] = [
     ],
   },
   {
-    id: "stu-1310",
-    name: "Tariq Al-Mansoor",
-    rollNumber: "STU-1310",
-    department: "Computer Science",
-    studyYear: "4th Year",
+    studentId: "STU-1310",
+    fullName: "Tariq Al-Mansoor",
     email: "tariq.mansoor@campus.edu",
-    enrollmentTerm: "Fall 2021",
+    phone: "+1-555-0310",
+    departmentCode: "CS",
+    semester: 7,
+    admissionYear: 2021,
     status: "Graduating Senior",
     specialization: "Web Development",
     bio: "Tariq concentrates on cybersecurity, network cryptography, and decentralized applications. He has published research on consensus mechanisms in distributed ledgers.",
@@ -121,13 +146,13 @@ export const students: Student[] = [
     ],
   },
   {
-    id: "stu-1388",
-    name: "Sophia Müller",
-    rollNumber: "STU-1388",
-    department: "Computer Science",
-    studyYear: "2nd Year",
+    studentId: "STU-1388",
+    fullName: "Sophia Müller",
     email: "sophia.muller@campus.edu",
-    enrollmentTerm: "Fall 2023",
+    phone: "+1-555-0388",
+    departmentCode: "CS",
+    semester: 3,
+    admissionYear: 2023,
     status: "Active Student",
     specialization: "Web Development",
     bio: "Sophia is deeply interested in full-stack web applications, database performance, and reactive frontend architectures. She contributes to several open-source libraries.",
@@ -138,3 +163,64 @@ export const students: Student[] = [
     ],
   },
 ];
+
+async function seed() {
+  const databaseUrl = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
+  if (!databaseUrl) {
+    throw new Error("DATABASE_URL is missing. Set it in .env.local first.");
+  }
+
+  const sql = neon(databaseUrl);
+
+  console.log("Seeding departments...");
+  const deptMap = new Map<string, number>();
+
+  for (const dept of seedDepartments) {
+    const rows = (await sql`
+      INSERT INTO departments (department_name, department_code, description)
+      VALUES (${dept.departmentName}, ${dept.departmentCode}, ${dept.description})
+      ON CONFLICT (department_code) DO UPDATE
+        SET department_name = EXCLUDED.department_name,
+            description = EXCLUDED.description
+      RETURNING id, department_code
+    `) as { id: number; department_code: string }[];
+
+    deptMap.set(rows[0].department_code, rows[0].id);
+  }
+
+  console.log("Seeding students...");
+  for (const student of seedStudents) {
+    const deptId = deptMap.get(student.departmentCode);
+    if (!deptId) {
+      throw new Error(`Department code not found: ${student.departmentCode}`);
+    }
+
+    await sql`
+      INSERT INTO students (
+        student_id, full_name, email, phone, department_id,
+        semester, admission_year, status, specialization, bio, subjects
+      )
+      VALUES (
+        ${student.studentId},
+        ${student.fullName},
+        ${student.email},
+        ${student.phone},
+        ${deptId},
+        ${student.semester},
+        ${student.admissionYear},
+        ${student.status},
+        ${student.specialization},
+        ${student.bio},
+        ${JSON.stringify(student.subjects)}::jsonb
+      )
+      ON CONFLICT (student_id) DO NOTHING
+    `;
+  }
+
+  console.log("Seed completed successfully.");
+}
+
+seed().catch((err) => {
+  console.error("Seed failed:", err);
+  process.exit(1);
+});
